@@ -4,6 +4,7 @@ from unittest.mock import MagicMock, PropertyMock, patch
 
 import pandas as pd
 import pytest
+
 from finances_services.models import ETFMarketData, Quotation, StockDetails
 from finances_services.yahoo_finance import YahooFinanceClient, YahooFinanceError
 

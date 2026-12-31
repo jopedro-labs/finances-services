@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
+
 from scripts.validate_audit_sync import (
     EXPECTED_SECTIONS,
     get_changed_files,

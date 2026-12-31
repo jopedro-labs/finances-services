@@ -7,6 +7,7 @@ import sys
 
 from core_services.discord import DiscordNotificationError, DiscordNotifier
 from core_services.logger import logger
+
 from finances_services.config import get_run_url, load_discord_webhook
 
 _MESSAGES: dict[str, str] = {

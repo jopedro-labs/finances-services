@@ -1,4 +1,4 @@
-"""Tests for Makefile repo-sentinel audit and audit-with-report targets."""
+"""Tests for Makefile the-sentinel audit and audit-with-report targets."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ def _make_executable() -> str:
 
 
 def _write_fake_sentinel(path: Path, write_reports: bool = True) -> Path:
-    """Create a local executable fake repo-sentinel CLI for offline testing."""
+    """Create a local executable fake the-sentinel CLI for offline testing."""
     script: str = """#!/usr/bin/env python3
 import sys
 from pathlib import Path
@@ -54,7 +54,7 @@ def test_makefile_audit_dry_run_uses_root_reports_and_baseline() -> None:
 
 
 @pytest.mark.parametrize("target", ["audit", "audit-with-report"])
-@pytest.mark.parametrize("sentinel_val", ["", "/nonexistent/repo-sentinel"])
+@pytest.mark.parametrize("sentinel_val", ["", "/nonexistent/the-sentinel"])
 def test_makefile_audit_missing_binary_fails_closed_exit_2(target: str, sentinel_val: str) -> None:
     """Verify missing or non-executable SENTINEL exits with code 2 (fail-closed)."""
     res = subprocess.run(  # noqa: S603
@@ -65,7 +65,7 @@ def test_makefile_audit_missing_binary_fails_closed_exit_2(target: str, sentinel
         check=False,
     )
     assert res.returncode == 2
-    assert "repo-sentinel binary not found" in res.stderr
+    assert "the-sentinel binary not found" in res.stderr
 
 
 def test_makefile_audit_invokes_fake_sentinel_offline(tmp_path: Path) -> None:
