@@ -114,7 +114,7 @@ def get_changed_files(base_ref: str | None = None) -> list[str]:
             cmd.append(ref)
         try:
             # Invoke validated git executable path with static arguments and shell=False
-            res = subprocess.run(  # noqa: S603  # nosec B603
+            res = subprocess.run(  # nosec B603
                 cmd,
                 capture_output=True,
                 text=True,

@@ -8,9 +8,10 @@ from unittest.mock import MagicMock, patch
 import pytest
 import requests
 from bs4 import BeautifulSoup
+from requests.adapters import HTTPAdapter
+
 from finances_services.just_etf import JustETFClient, JustETFScrapeError
 from finances_services.models import ETFDetails
-from requests.adapters import HTTPAdapter
 
 # ---------------------------------------------------------------------------
 # Helpers

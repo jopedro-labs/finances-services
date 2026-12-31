@@ -8,7 +8,10 @@ RUFF := $(VENV)/bin/ruff
 MYPY := $(VENV)/bin/mypy
 PYTEST := $(VENV)/bin/pytest
 BANDIT := $(PYTHON) -m bandit
-SENTINEL ?= $(firstword $(wildcard $(VENV)/bin/repo-sentinel) $(wildcard ../repo-sentinel/.venv/bin/repo-sentinel) $(shell command -v repo-sentinel 2>/dev/null))
+SENTINEL ?= $(firstword \
+	$(wildcard $(VENV)/bin/the-sentinel) \
+	$(wildcard ../the-sentinel/.venv/bin/the-sentinel) \
+	$(shell command -v the-sentinel 2>/dev/null))
 SENTINEL_BASELINE ?= sentinel-baseline.toml
 AUDIT_REPORT_DIR ?= .
 AUDIT_REPORT_JSON := $(AUDIT_REPORT_DIR)/audit-report.json
@@ -31,8 +34,8 @@ help:
 	@echo "  make security           Run Bandit and pip-audit security scans"
 	@echo "  make test               Run Pytest test suite"
 	@echo "  make validate-audit     Validate AUDIT.md sync and structure"
-	@echo "  make audit              Run repo-sentinel audit against current repository"
-	@echo "  make audit-with-report  Run repo-sentinel audit and write root JSON/Markdown reports"
+	@echo "  make audit              Run the-sentinel audit against current repository"
+	@echo "  make audit-with-report  Run the-sentinel audit and write root JSON/Markdown reports"
 	@echo "  make check              Run lint, typecheck, test, and validate-audit"
 	@echo "  make quality-eval-agent Run quality evaluation agent script"
 	@echo "  make just-etf-local-bot Run JustETF health check bot locally"
@@ -79,14 +82,21 @@ validate-audit:
 	$(PYTHON) scripts/validate_audit_sync.py
 
 audit:
-	@test -n "$(SENTINEL)" && test -x "$(SENTINEL)" || (echo "Error: repo-sentinel binary not found (checked $(VENV)/bin/repo-sentinel, ../repo-sentinel/.venv/bin/repo-sentinel, PATH)." >&2; exit 2)
+	@test -n "$(SENTINEL)" && test -x "$(SENTINEL)" || ( \
+		echo "Error: the-sentinel binary not found (checked $(VENV)/bin/the-sentinel, \
+../the-sentinel/.venv/bin/the-sentinel, PATH)." >&2; exit 2)
 	$(SENTINEL) audit . --mode audit --baseline "$(SENTINEL_BASELINE)"
 
 audit-with-report:
-	@test -n "$(SENTINEL)" && test -x "$(SENTINEL)" || (echo "Error: repo-sentinel binary not found (checked $(VENV)/bin/repo-sentinel, ../repo-sentinel/.venv/bin/repo-sentinel, PATH)." >&2; exit 2)
-	$(SENTINEL) audit . --mode audit --baseline "$(SENTINEL_BASELINE)" --output "$(AUDIT_REPORT_JSON)" --output-md "$(AUDIT_REPORT_MD)"
-	@test -s "$(AUDIT_REPORT_JSON)" || (echo "Error: $(AUDIT_REPORT_JSON) is missing or empty." >&2; exit 2)
-	@test -s "$(AUDIT_REPORT_MD)" || (echo "Error: $(AUDIT_REPORT_MD) is missing or empty." >&2; exit 2)
+	@test -n "$(SENTINEL)" && test -x "$(SENTINEL)" || ( \
+		echo "Error: the-sentinel binary not found (checked $(VENV)/bin/the-sentinel, \
+../the-sentinel/.venv/bin/the-sentinel, PATH)." >&2; exit 2)
+	$(SENTINEL) audit . --mode audit --baseline "$(SENTINEL_BASELINE)" \
+		--output "$(AUDIT_REPORT_JSON)" --output-md "$(AUDIT_REPORT_MD)"
+	@test -s "$(AUDIT_REPORT_JSON)" || ( \
+		echo "Error: $(AUDIT_REPORT_JSON) is missing or empty." >&2; exit 2)
+	@test -s "$(AUDIT_REPORT_MD)" || ( \
+		echo "Error: $(AUDIT_REPORT_MD) is missing or empty." >&2; exit 2)
 
 check: lint typecheck test validate-audit
 

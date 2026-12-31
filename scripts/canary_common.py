@@ -9,6 +9,7 @@ from pathlib import Path
 
 from core_services.discord import DiscordNotificationError, DiscordNotifier
 from core_services.logger import logger
+
 from finances_services.config import get_obsidian_report_path
 
 

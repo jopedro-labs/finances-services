@@ -17,8 +17,9 @@ import sys
 from pathlib import Path
 
 from core_services.logger import logger
-from finances_services.config import load_gemini_credentials
 from google import genai
+
+from finances_services.config import load_gemini_credentials
 
 REPORT_PATH: Path = Path("reports/quality_agent_report.md")
 QUALITY_SPEC_PATHS: list[Path] = [
@@ -61,7 +62,7 @@ def run_pytest() -> tuple[int, str]:
     cmd.append("-v")
 
     # Invoke validated python executable with static arguments and shell=False
-    result: subprocess.CompletedProcess[str] = subprocess.run(  # noqa: S603  # nosec B603
+    result: subprocess.CompletedProcess[str] = subprocess.run(  # nosec B603
         cmd,
         capture_output=True,
         text=True,
@@ -77,7 +78,7 @@ def run_ruff() -> tuple[int, str]:
     python_exe: str = _resolve_python_executable()
     cmd: list[str] = [python_exe, "-m", "ruff", "check", "."]
     # Invoke validated python executable with static arguments and shell=False
-    result: subprocess.CompletedProcess[str] = subprocess.run(  # noqa: S603  # nosec B603
+    result: subprocess.CompletedProcess[str] = subprocess.run(  # nosec B603
         cmd,
         capture_output=True,
         text=True,
@@ -93,7 +94,7 @@ def run_mypy() -> tuple[int, str]:
     python_exe: str = _resolve_python_executable()
     cmd: list[str] = [python_exe, "-m", "mypy"]
     # Invoke validated python executable with static arguments and shell=False
-    result: subprocess.CompletedProcess[str] = subprocess.run(  # noqa: S603  # nosec B603
+    result: subprocess.CompletedProcess[str] = subprocess.run(  # nosec B603
         cmd,
         capture_output=True,
         text=True,

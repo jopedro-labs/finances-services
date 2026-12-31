@@ -9,6 +9,7 @@ from pathlib import Path
 
 from core_services.logger import logger
 from dotenv import load_dotenv
+
 from finances_services.config import get_obsidian_dev_dir, load_discord_webhook
 from finances_services.yahoo_finance import YahooFinanceClient, YahooFinanceError
 from scripts.canary_common import (

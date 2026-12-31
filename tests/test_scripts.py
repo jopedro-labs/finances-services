@@ -18,6 +18,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 from core_services.discord import DiscordNotificationError
+
 from finances_services.just_etf import JustETFScrapeError
 from finances_services.models import ETFDetails, Holding, Quotation, SectorExposure
 from finances_services.yahoo_finance import YahooFinanceError

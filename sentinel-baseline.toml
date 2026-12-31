@@ -1,5 +1,5 @@
 # Repository baseline profile for finances-services (Python 3.14 target).
-# Passed to repo-sentinel via --baseline sentinel-baseline.toml.
+# Passed to the-sentinel via --baseline sentinel-baseline.toml.
 
 [project]
 requires-python = ">=3.14"
@@ -69,7 +69,7 @@ skips = []
 testpaths = ["tests"]
 addopts = "-ra -q --strict-markers"
 
-[tool.repo_sentinel]
+[tool.the_sentinel]
 baseline_version = "1.0"
 target_python_version = "3.14"
 required_dev_tools = [
@@ -89,11 +89,11 @@ required_sections = [
     "tool.bandit",
 ]
 
-[tool.repo_sentinel.tools.pip_audit]
+[tool.the_sentinel.tools.pip_audit]
 strict = true
 ignore_vulns = []
 
-[tool.repo_sentinel.tools.gitleaks]
+[tool.the_sentinel.tools.gitleaks]
 enabled = true
 no_git = true
 redact = true

@@ -195,10 +195,16 @@ This document provides a factual, read-only comprehensive audit of the `finances
   - Hardened `scripts/validate_audit_sync.py` to retry `origin/<base_ref>` and fail closed on git errors, with `fetch-depth: 0` in `.github/workflows/ci.yml`.
   - Aligned Gemini credentials default path (`credentials/api.env`), fixed whitespace `DISCORD_ENV_PATH` and empty-key `parse_env_file()` edge cases, deduplicated canary runners via `scripts/canary_common.py`, replaced hardcoded personal vault names in `systemd/*.service` and `README.md`, and reconciled documentation.
 
-- [x] **`repo-sentinel` Audit Integration & Root-Level Reports**:
-  - Added `sentinel-baseline.toml` pinned to Python `3.13` to match `pyproject.toml` and `.github/workflows/ci.yml`.
-  - Added `make audit` and `make audit-with-report` targets to `Makefile` with deterministic `SENTINEL` resolution (override -> `.venv/bin/repo-sentinel` -> `../repo-sentinel/.venv/bin/repo-sentinel` -> `PATH`), fail-closed exit `2` on missing binary or empty reports, and root-level `./audit-report.json` / `./audit-report.md` output.
-  - Added offline tests in `tests/test_makefile_audit.py` and updated `README.md` and `scripts/validate_audit_sync.py`.
+- [x] **`the-sentinel` Audit Integration & Root-Level Reports**:
+  - Added `sentinel-baseline.toml` pinned to Python `3.14` to match `pyproject.toml` and
+    `.github/workflows/ci.yml`, aligned under `[tool.the_sentinel]`.
+  - Added `make audit` and `make audit-with-report` targets to `Makefile` with deterministic
+    `SENTINEL` resolution (override -> `.venv/bin/the-sentinel` ->
+    `../the-sentinel/.venv/bin/the-sentinel` -> `PATH`), fail-closed exit `2` on missing binary or
+    empty reports, and root-level `./audit-report.json` / `./audit-report.md` output.
+  - Added offline tests in `tests/test_makefile_audit.py`, aligned `pyproject.toml` package
+    metadata (`license`, `authors`, `classifiers`), and updated `README.md` and
+    `scripts/validate_audit_sync.py`.
 
 - [x] **Public Export Preparation (`finances-services`, `core-services`, Python 3.14 & CI Pinning)**:
   - Untracked local-path audit reports (`audit-report.json`, `audit-report.md`, and stale

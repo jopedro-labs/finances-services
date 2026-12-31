@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
+
 from finances_services.config import (
     get_config_dir,
     get_credentials_dir,

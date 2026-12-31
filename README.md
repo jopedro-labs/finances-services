@@ -2,6 +2,7 @@
 
 ![Python 3.14+](https://img.shields.io/badge/python-3.14+-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Version](https://img.shields.io/badge/version-0.1.0-58a6ff?style=flat-square)
+![CI](https://github.com/jopedro-labs/finances-services/actions/workflows/ci.yml/badge.svg?branch=main)
 ![License](https://img.shields.io/badge/license-MIT-607D8B?style=flat-square)
 <br />
 ![Linter](https://img.shields.io/badge/linter-Ruff-000000?style=flat-square&logo=ruff&logoColor=white)
@@ -77,7 +78,7 @@ finances-services/
 ├── AUDIT.md                          # Codebase audit, technical debt, and backlog tracker
 ├── Makefile                          # Development, linting, testing, audit, canary targets
 ├── pyproject.toml                    # Package metadata, deps, ruff, mypy, pytest config
-└── sentinel-baseline.toml            # repo-sentinel baseline profile pinned to Python 3.14
+└── sentinel-baseline.toml            # the-sentinel baseline profile pinned to Python 3.14
 ```
 
 ---
@@ -294,11 +295,11 @@ Configure `GEMINI_API_KEY` and `GEMINI_MODEL` in `${CONFIG_DIR}/credentials/api.
   `pyproject.toml`, `sentinel-baseline.toml`, or `.github/workflows/` require an `AUDIT.md`
   update (or `BYPASS_AUDIT_SYNC=1`).
 
-### `repo-sentinel` Governance Audits
+### `the-sentinel` Governance Audits
 
 `Makefile` exposes `make audit` and `make audit-with-report` using `sentinel-baseline.toml`
 (pinned to Python `3.14`). `SENTINEL` resolves in deterministic order: explicit `SENTINEL=...`
-override, `.venv/bin/repo-sentinel`, `../repo-sentinel/.venv/bin/repo-sentinel`, and `PATH`
+override, `.venv/bin/the-sentinel`, `../the-sentinel/.venv/bin/the-sentinel`, and `PATH`
 (failing closed with exit code `2` if missing). `make audit-with-report` writes gitignored
 `./audit-report.json` and `./audit-report.md` locally.
 
@@ -317,8 +318,8 @@ override, `.venv/bin/repo-sentinel`, `../repo-sentinel/.venv/bin/repo-sentinel`,
 | `make security` | Run Bandit (`-ll`) and `pip-audit` security scans |
 | `make test` | Run pytest suite with terminal coverage report |
 | `make validate-audit` | Verify `AUDIT.md` syntax and synchronization status |
-| `make audit` | Run `repo-sentinel` audit with `sentinel-baseline.toml` |
-| `make audit-with-report` | Run `repo-sentinel` audit and write local `audit-report.*` |
+| `make audit` | Run `the-sentinel` audit with `sentinel-baseline.toml` |
+| `make audit-with-report` | Run `the-sentinel` audit and write local `audit-report.*` |
 | `make check` | Run `lint`, `typecheck`, `test`, and `validate-audit` |
 | `make quality-eval-agent` | Run autonomous AI quality auditor |
 | `make just-etf-local-bot` | Run live JustETF canary check locally |
