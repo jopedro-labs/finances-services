@@ -1,0 +1,11 @@
+[Unit]
+Description=Finances Services - Yahoo Finance Weekly Canary Timer
+Documentation=https://github.com/jopedro-labs/finances-services
+
+[Timer]
+Unit=finances-services-yahoo.service
+OnCalendar=Mon *-*-* 20:00:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

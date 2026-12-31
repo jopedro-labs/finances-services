@@ -1,0 +1,49 @@
+# Python & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+
+# Distribution & Packaging
+dist/
+build/
+*.egg-info/
+core-services/
+core-lib/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Configuration & Secrets
+.env
+.env.*
+!.env.example
+secrets/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Testing & Coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs & Runtime
+*.log
+logs/*.log
+*.tmp
+
+# Reports & State Artifacts
+reports/
+audit-report.*
+
+# IDEs & System
+.idea/
+.vscode/
+.DS_Store

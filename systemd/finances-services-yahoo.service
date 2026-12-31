@@ -1,0 +1,16 @@
+[Unit]
+Description=Finances Services - Yahoo Finance API Health Canary Runner
+Documentation=https://github.com/jopedro-labs/finances-services
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/dev/repos/finances-services
+Environment="CONFIG_DIR=%h/.config"
+Environment="OBSIDIAN_DEV_DIR=%h/Obsidian/vault/dev"
+EnvironmentFile=-%h/.config/finances-services/canary.env
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=%h/dev/repos/finances-services/.venv/bin/python3 %h/dev/repos/finances-services/scripts/yahoo_health_check.py
+StandardOutput=journal
+StandardError=journal
